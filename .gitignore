@@ -1,0 +1,18 @@
+# Виртуальные окружения (включая вложенные папки, например .venv внутри подпроектов)
+.venv/
+venv/
+env/
+ENV/
+
+# Кэш Python и pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Секреты и локальные временные файлы
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

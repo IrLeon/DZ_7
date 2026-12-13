@@ -1,0 +1,43 @@
+Домашнє завдання 7, крок A: схема бази моєї програми
+=====================================================
+
+Програма (з домашнього 5 або 6): ОблікКлуб
+Що зберігає база (1–2 речення):зберігає структуровану інформацію для обліку діяльності дитячого клубу: 
+                                викладачі, локації, предмети, кількість дітей, ціна за заняття, кількість разів на тиждень
+
+Таблиця 1: subjects
+    стовпець          тип        правила 
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    name              TEXT          NOT NULL  UNIQUE
+    price_per_lesson  INTEGER       NOT NULL
+    times_per_week    INTEGER       NOT NULL
+
+Таблиця 2: teachers
+    стовпець          тип        правила
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    name              TEXT       NOT NULL UNIQUE
+    location          TEXT       NOT NULL
+
+Таблиця 3: teacher_subjects
+    стовпець          тип        правила
+    teacher_id       INTEGER   NOT NULL REFERENCES teachers(id)
+    subject_id       INTEGER   NOT NULL REFERENCES subjects(id)
+    children_count   INTEGER   NOT NULL
+
+Таблиця 4: teacher_levels
+    стовпець          тип        правила
+    id                INTEGER    PRIMARY KEY AUTOINCREMENT
+    level             TEXT       NOT NULL UNIQUE
+    upper_limit       INTEGER    NOT NULL
+
+
+Зв'язки:
+    teacher_subjects.teacher_id → teachers.id  (один до багатьох: один викладач має багато записів у teacher_subjects)
+    teacher_subjects.subject_id → subjects.id  (один до багатьох: один предмет має багато записів у teacher_subjects)
+(разом через таблицю teacher_subjects реалізовано зв'язок багато до багатьох між teachers та subjects)
+
+Схема бази даних:
+    teachers(id, name, location)
+    subjects(id, name, price_per_lesson, times_per_week)
+    teacher_subjects(teacher_id → teachers.id, subject_id → subjects.id, children_count)
+    teacher_levels(id, level, upper_limit)
