@@ -3,10 +3,9 @@ import sqlite3
 from pathlib import Path
 import pandas as pd
 
-
-
 DB_FILE = Path(__file__).resolve().parent / 'club_revenue.db'
 
+#script
 SHEMA = """
 DROP TABLE IF EXISTS teacher_subjects;
 DROP TABLE IF EXISTS teachers;
