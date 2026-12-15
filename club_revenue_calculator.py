@@ -31,7 +31,8 @@ CREATE TABLE subjects (
 CREATE TABLE teacher_subjects (
     teacher_id INTEGER NOT NULL REFERENCES teachers(id),
     subject_id INTEGER NOT NULL REFERENCES subjects(id),
-    children_count INTEGER NOT NULL
+    children_count INTEGER NOT NULL,
+    PRIMARY KEY (teacher_id, subject_id)
 );
 
 --Таблиця внеску викладача відповідно до виручки за місяць
@@ -140,6 +141,7 @@ teacher_levels_data = [
 
 def main():
     with sqlite3.connect(DB_FILE) as conn:
+        conn.execute("PRAGMA foreign_keys = ON")
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
         cur.executescript(SHEMA)
@@ -158,6 +160,7 @@ def main():
     conn.close()
     print("Готово:", DB_FILE.name)
     with sqlite3.connect(DB_FILE) as conn:
+       conn.execute("PRAGMA foreign_keys = ON")
        for table in ('teachers','subjects','teacher_subjects','teacher_levels'):       
             n = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             print(f"{table}: {n} рядків")
