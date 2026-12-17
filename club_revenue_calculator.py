@@ -5,8 +5,8 @@ import pandas as pd
 
 DB_FILE = Path(__file__).resolve().parent / 'club_revenue.db'
 
-#script
-SHEMA = """
+#SQL-схема бази
+SСHEMA = """
 DROP TABLE IF EXISTS teacher_subjects;
 DROP TABLE IF EXISTS teachers;
 DROP TABLE IF EXISTS subjects;
@@ -144,7 +144,7 @@ def main():
         conn.execute("PRAGMA foreign_keys = ON")
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
-        cur.executescript(SHEMA)
+        cur.executescript(SСHEMA)
 
 #заповнення таблиць
         cur.executemany(
