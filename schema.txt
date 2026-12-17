@@ -23,6 +23,7 @@
     teacher_id       INTEGER   NOT NULL REFERENCES teachers(id)
     subject_id       INTEGER   NOT NULL REFERENCES subjects(id)
     children_count   INTEGER   NOT NULL
+    PRIMARY KEY (teacher_id, subject_id)
 
 Таблиця 4: teacher_levels
     стовпець          тип        правила
